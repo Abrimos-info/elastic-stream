@@ -58,10 +58,13 @@ async function createElasticIndex(client, index, mappingsFile) {
             process.exit(2);
         }
     }
-
+// console.log(JSON.stringify({
+//     index: index,
+//     ... mappings
+// }, null, 4));
     return client.indices.create({
         index: index,
-        mappings: mappings
+        ... mappings
     });
 }
 
