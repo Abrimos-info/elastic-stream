@@ -14,46 +14,6 @@
                     "match_mapping_type": "long",
                     "mapping": { "type": "float" }
             }
-        }],
-        "properties": {
-            "description": {
-                "properties": {
-                    "parties": {
-                        "properties": {
-                            "id": {
-                                "type": "text",
-                                "fields": {
-                                    "keyword": {
-                                        "type": "keyword",
-                                        "ignore_above": 512
-                                    }
-                                }
-                            },
-                            "name": {
-                                "type": "text",
-                                "fields": {
-                                    "keyword": {
-                                        "type": "keyword",
-                                        "ignore_above": 512
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    },
-    "settings": {
-        "index": {
-            "sort.field": [
-                "description.parties.name.keyword",
-                "description.parties.id.keyword"
-            ],
-            "sort.order": [
-                "asc",
-                "desc"
-            ]
-        }
+        }]
     }
 }
