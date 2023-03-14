@@ -13,7 +13,7 @@
                 "timestamp_template": {
                     "match": "timestamp",
                     "mapping": {
-                        "type" : "date"
+                        "type" : "date",
                         "format": "epoch_millis"
                     }
                 }
