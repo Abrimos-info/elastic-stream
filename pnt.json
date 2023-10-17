@@ -1,0 +1,63 @@
+{
+    "settings": {
+        "analysis": {
+            "analyzer": {
+                "trigram": {
+                    "type": "custom",
+                    "tokenizer": "standard",
+                    "filter": ["lowercase", "shingle"]
+                }
+            },
+            "filter": {
+                "shingle": {
+                    "type": "shingle",
+                    "min_shingle_size": 2,
+                    "max_shingle_size": 3
+                }
+            }
+        }
+    },
+    "mappings": {
+        "dynamic": "true",
+        "dynamic_templates": [
+            {
+                "suggester_template": {
+                    "match": "descripcion",
+                    "mapping": {
+                        "type": "text",
+                        "fielddata": true,
+                        "analyzer": "trigram",
+                        "fields": {
+                            "trigram": {
+                                "type": "text",
+                                "analyzer": "trigram"
+                            }
+                        }
+                    }
+                }
+            },{
+                "strings_template": {
+                    "match_mapping_type": "string",
+                    "mapping": {
+                        "type": "text",
+                        "fielddata": true,
+                        "fields": { "keyword": { "type":  "keyword", "ignore_above": 512 } }
+                    }
+                }
+            },{
+                "timestamp_template": {
+                    "match": "timestamp",
+                    "mapping": {
+                        "type" : "date",
+                        "format": "epoch_millis"
+                    }
+                }
+            },{
+                "floats_template": {
+                    "match_mapping_type": "long",
+                    "mapping": { "type": "float" }
+                }
+            }
+        ]
+    }
+}
