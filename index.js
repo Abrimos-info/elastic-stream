@@ -13,6 +13,7 @@ const optionDefinitions = [
     { name: 'index', alias: 'i', type: String }, // Elasticsearch Index
     { name: 'batchSize', alias: 'b', type: Number, defaultValue: 100 }, // Size of batch to send to Bulk API
     { name: 'mappingsFile', alias: 'm', type: String }, // Path to file containing index mappings for Elasticsearch
+    { name: 'excludeKeys', alias: 'e', type: String, multiple: true, defaultValue: [] }, // Keys to exclude when hashing document
 ];
 const args = commandLineArgs(optionDefinitions);
 
@@ -29,7 +30,7 @@ let batchesProcessed = 0;
 // Try to create the index or see if it exists
 createElasticIndex(esClient, args.index, args.mappingsFile)
 .catch((e) => {
-    console.error('Error trying to create index:', JSON.stringify(e.meta ? e.meta.body ? e.meta.body.error : e : e, null, 4));
+    console.error('Error trying to create index: probably exists already.');
 })
 .then(() => {
     getStdIn()
@@ -77,7 +78,7 @@ const sendToElastic = function() {
         let realData = JSON.parse(data);
         if(!realData || realData.length == 0) return;
 
-        const operations = realData.flatMap(doc => [{ index: { _index: args.index, _id: hash(doc) } }, doc])
+        const operations = realData.flatMap(doc => [{ index: { _index: args.index, _id: hash(doc, { excludeKeys: function(key) { return args.excludeKeys.includes(key) } }) } }, doc])
 
         try {
             const bulkResponse = await esClient.bulk({ refresh: true, operations });
